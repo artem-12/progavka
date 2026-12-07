@@ -1,0 +1,4 @@
+User-Agent: *
+Allow: /
+
+Sitemap: https://artem-12.github.io/progavka/sitemap.xml

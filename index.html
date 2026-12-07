@@ -116,8 +116,13 @@
   .modal-buy{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
   .modal-buy .price{margin-right:auto}
 
-.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);background:var(--card2);border:1px solid var(--accent);color:var(--text);padding:12px 22px;border-radius:99px;font-size:14px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:92vw;text-align:center}
-.toast.show{transform:translateX(-50%);opacity:1}
+  .nav{position:relative}
+  .hero-cta{margin-top:46px}
+  .contact-pop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:0 14px 38px rgba(0,0,0,.5);z-index:60;min-width:260px;max-width:calc(100vw - 40px)}
+  .contact-pop .cp-title{font-size:13px;color:var(--muted)}
+  .contact-pop .cp-email{display:block;font-size:18px;font-weight:700;color:var(--accent2);margin:8px 0 6px;user-select:all;-webkit-user-select:all;cursor:text;word-break:break-all}
+  .contact-pop .cp-hint{font-size:12px;color:var(--muted)}
+  .mail-select{user-select:all;-webkit-user-select:all;cursor:text;color:var(--accent2);border-bottom:1px dashed var(--accent2)}
 </style>
 </head>
 <body>
@@ -129,17 +134,24 @@
       <a href="#catalog">Каталог</a>
       <a href="#how">Как купить</a>
       <a href="#about">О магазине</a>
-      <a href="#" id="contactCopy">Контакты</a>
+      <a href="#" id="contactToggle">Контакты</a>
     </nav>
+    <div class="contact-pop" id="contactPop" hidden>
+      <div class="cp-title">Напишите нам на почту:</div>
+      <span class="cp-email" id="cpEmail">spam821@bk.ru</span>
+      <div class="cp-hint">Один клик по адресу — он выделится целиком. Скопируйте (Ctrl+C) и вставьте в почтовую программу.</div>
+    </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="wrap">
     <h1>Программы и утилиты — <em>сделано с душой</em></h1>
-    <a class="btn btn-primary" href="#catalog">Смотреть каталог ↓</a>
-    &nbsp;
-    <a class="btn btn-ghost" href="#how">Как купить</a>
+        <div class="hero-cta">
+      <a class="btn btn-primary" href="#catalog">Смотреть каталог ↓</a>
+      &nbsp;
+      <a class="btn btn-ghost" href="#how">Как купить</a>
+    </div>
     <div class="hero-stats">
       <div><b>5</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
@@ -191,12 +203,11 @@
 <footer>
   <div class="wrap">
     © 2026 ПрогаЛавка — витрина разработок. Вопросы и заказы:
-    <a href="#" id="footCopy">spam821@bk.ru</a> ·
+    <span class="mail-select" title="Выделите и скопируйте">spam821@bk.ru</span> ·
     оплата и выдача файлов: <a href="https://dobrofile.ru" target="_blank" rel="noopener">DobroFile</a>
   </div>
 </footer>
 
-<div class="toast" id="toast"></div>
 
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -341,15 +352,10 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("s
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show");});
 
 
-function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
-function copyContact(e){
-  if(e)e.preventDefault();
-  const done=()=>showToast("✉️ Почта скопирована: "+CONTACT);
-  const fallback=()=>{const ta=document.createElement("textarea");ta.value=CONTACT;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){showToast("Напишите нам: "+CONTACT);}ta.remove();};
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CONTACT).then(done,fallback);}else{fallback();}
-}
-document.getElementById("contactCopy").addEventListener("click",copyContact);
-document.getElementById("footCopy").addEventListener("click",copyContact);
+const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
+contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
+document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
 render();
 </script>
 </body>

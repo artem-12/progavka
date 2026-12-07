@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ПрогаЛавка — программы и утилиты для Windows и Android</title>
-<meta name="description" content="Магазин разработок: счётчик калорий «Худеем», ИИ-трейдер для Т-Инвестиций, PowerMeter, русификатор LM Studio, умный дом Алисы, диагностика RX4.">
+<meta name="description" content="Магазин разработок: счётчик калорий «Худеем», ИИ-трейдер для Т-Инвестиций, PowerMeter, русификатор LM Studio, умный дом Алисы.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
 <style>
   :root{
@@ -115,6 +115,9 @@
   .mnote{margin:14px 0;padding:12px 16px;border-radius:10px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);color:#e8d9ae;font-size:13px}
   .modal-buy{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
   .modal-buy .price{margin-right:auto}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(90px);background:var(--card2);border:1px solid var(--accent);color:var(--text);padding:12px 22px;border-radius:99px;font-size:14px;z-index:200;opacity:0;transition:.25s;pointer-events:none;max-width:92vw;text-align:center}
+.toast.show{transform:translateX(-50%);opacity:1}
 </style>
 </head>
 <body>
@@ -126,7 +129,7 @@
       <a href="#catalog">Каталог</a>
       <a href="#how">Как купить</a>
       <a href="#about">О магазине</a>
-      <a href="mailto:spam821@bk.ru">Контакты</a>
+      <a href="#" id="contactCopy">Контакты</a>
     </nav>
   </div>
 </header>
@@ -134,12 +137,11 @@
 <section class="hero">
   <div class="wrap">
     <h1>Программы и утилиты — <em>сделано с душой</em></h1>
-    <p>Витрина моих разработок для Windows и Android: приложение для питания, ИИ-трейдер, монитор мощности компьютера, русификатор LM Studio, умный дом Алисы и другое. Без подписок, а многие товары работают полностью офлайн.</p>
     <a class="btn btn-primary" href="#catalog">Смотреть каталог ↓</a>
     &nbsp;
     <a class="btn btn-ghost" href="#how">Как купить</a>
     <div class="hero-stats">
-      <div><b>6</b><span>товаров в каталоге</span></div>
+      <div><b>5</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
       <div><b>офлайн</b><span>большинству не нужен интернет</span></div>
       <div><b>бесплатно</b><span>обновления для покупателей</span></div>
@@ -189,10 +191,12 @@
 <footer>
   <div class="wrap">
     © 2026 ПрогаЛавка — витрина разработок. Вопросы и заказы:
-    <a href="mailto:spam821@bk.ru">spam821@bk.ru</a> ·
+    <a href="#" id="footCopy">spam821@bk.ru</a> ·
     оплата и выдача файлов: <a href="https://dobrofile.ru" target="_blank" rel="noopener">DobroFile</a>
   </div>
 </footer>
+
+<div class="toast" id="toast"></div>
 
 <div class="modal" id="modal">
   <div class="modal-box">
@@ -278,20 +282,6 @@ const P = [
    {h:"Что нужно", t:"Windows 10/11 и OAuth-токен Яндекса (инструкция по получению — в приложении). Токен кладётся в файл token.txt одной строкой."}],
   note:"Цена — уточняйте по почте.",
   shots:[]}},
-
-{id:"rx4diag", plat:"windows", name:"rx4diag — диагностика Renault Scenic II (RX4) через J2534",
- tags:["Windows 11 x86","J2534","CAN + K-line"],
- cover:"img/rx4-log.png", fit:"cover",
- desc:"Читает и лечит блоки Renault Scenic II через адаптер Tactrix Openport 2.0: CAN (UDS) и K-линию (KWP2000), протокол подбирается сам.",
- feats:["Оболочка для Windows и консольная версия в одном файле","Отдельные разделы: блок подушек (включая данные об ударе) и BSM","Сама подбирает протокол под конкретный блок","Журнал логов сессий для разбора"],
- price:null,
- detail:{
-  full:"Программа на C++ (Win32, x86) для адаптера Tactrix Openport 2.0 с драйвером MCU Innovations / OPTA: оболочка для Windows 11 и консоль на одном ядре. Умеет CAN (ISO 15765-4 / UDS) и K-линию (KWP2000).",
-  blocks:[
-   {h:"Возможности", t:"• Диагностика блоков Renault Scenic II (RX4): ошибки, живые данные, коды.\n• Отдельный раздел блока подушек безопасности — включая данные об ударе.\n• Блок комфорта BSM: ошибки и дополнительные функции.\n• Автоматический подбор протокола под конкретный блок.\n• Консольный режим для скриптов: rx4diag.exe /c."},
-   {h:"Требования", t:"Windows 11, адаптер Tactrix Openport 2.0, драйвер MCU Innovations / OPTA (opta_j2534_0404_tactrix.dll, WinUSB). Файл намеренно 32-битный: DLL адаптера 32-битная.\n\nВажно: без физического адаптера J2534 программа бесполезна — это инструмент для владельцев сканера."}],
-  note:"Цена и состав поставки — уточняйте по почте.",
-  shots:["img/rx4-tab1.png","img/rx4-tab2.png"]}}
 ];
 
 const PLAT_RU = {windows:"Windows", android:"Android"};
@@ -350,6 +340,16 @@ document.getElementById("mClose").onclick=()=>modal.classList.remove("show");
 modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show");});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show");});
 
+
+function showToast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+function copyContact(e){
+  if(e)e.preventDefault();
+  const done=()=>showToast("✉️ Почта скопирована: "+CONTACT);
+  const fallback=()=>{const ta=document.createElement("textarea");ta.value=CONTACT;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(err){showToast("Напишите нам: "+CONTACT);}ta.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(CONTACT).then(done,fallback);}else{fallback();}
+}
+document.getElementById("contactCopy").addEventListener("click",copyContact);
+document.getElementById("footCopy").addEventListener("click",copyContact);
 render();
 </script>
 </body>

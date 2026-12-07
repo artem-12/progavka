@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoftBox — магазин лицензионных программ</title>
+<meta name="description" content="SoftBox — магазин лицензионных программ: безопасность, графика, звук, разработка и офисные решения. Мгновенная доставка ключей.">
+<style>
+  :root{
+    --bg:#0b0e17; --bg2:#111527; --card:#161b2e; --card2:#1c2340;
+    --text:#e8ecf8; --muted:#9aa3c0; --accent:#6c5ce7; --accent2:#00d2ff;
+    --green:#2ecc71; --border:#252d4a; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,14,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+  .logo .cube{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:18px}
+  .logo span b{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .search{flex:1;display:flex;max-width:420px;margin:0 auto}
+  .search input{width:100%;padding:10px 16px;border-radius:99px;border:1px solid var(--border);background:var(--bg2);color:var(--text);outline:none;font-size:14px}
+  .search input:focus{border-color:var(--accent)}
+  .cart-btn{position:relative;margin-left:auto;display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;font-size:15px;transition:.2s}
+  .cart-btn:hover{border-color:var(--accent)}
+  .cart-count{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;border-radius:99px;background:var(--accent);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:70px 0 50px;background:
+    radial-gradient(600px 300px at 15% 20%,rgba(108,92,231,.25),transparent 60%),
+    radial-gradient(500px 280px at 85% 30%,rgba(0,210,255,.18),transparent 60%)}
+  .hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;max-width:760px;line-height:1.15}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:18px 0 30px;color:var(--muted);font-size:17px;max-width:560px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;border-radius:99px;border:none;cursor:pointer;font-size:15px;font-weight:600;transition:.2s}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#8e7bff);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,92,231,.4)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--accent2)}
+  .hero-stats{display:flex;gap:36px;margin-top:44px;flex-wrap:wrap}
+  .hero-stats div b{font-size:26px;display:block}
+  .hero-stats div span{color:var(--muted);font-size:13px}
+
+  /* ---------- Catalog ---------- */
+  .section{padding:50px 0}
+  .section h2{font-size:30px;margin-bottom:6px}
+  .section .sub{color:var(--muted);margin-bottom:26px}
+  .toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:26px}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:8px 16px;border-radius:99px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-size:13.5px;transition:.15s}
+  .chip:hover{color:var(--text)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .toolbar select{margin-left:auto;padding:9px 14px;border-radius:10px;background:var(--card);color:var(--text);border:1px solid var(--border);outline:none;font-size:13.5px;cursor:pointer}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:20px}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+  .card:hover{transform:translateY(-4px);border-color:#3a4573;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+  .cover{height:130px;display:grid;place-items:center;font-size:52px}
+  .card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .tag{align-self:flex-start;font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--accent2);background:rgba(0,210,255,.1);padding:3px 10px;border-radius:99px}
+  .card h3{font-size:17px}
+  .card .desc{color:var(--muted);font-size:13.5px;flex:1}
+  .stars{color:#ffd166;font-size:13px}
+  .stars small{color:var(--muted)}
+  .price-row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+  .price{font-size:20px;font-weight:800}
+  .price small{font-size:12px;color:var(--muted);font-weight:400}
+  .add{padding:9px 16px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;cursor:pointer;transition:.15s}
+  .add:hover{background:#7d6ef0}
+  .add.done{background:var(--green)}
+  .empty{color:var(--muted);text-align:center;padding:60px 0;font-size:16px}
+
+  /* ---------- Features ---------- */
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .feature{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .feature .ic{font-size:30px;margin-bottom:10px}
+  .feature h3{font-size:16px;margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:13.5px}
+
+  /* ---------- Footer ---------- */
+  footer{border-top:1px solid var(--border);padding:34px 0;margin-top:40px;color:var(--muted);font-size:13.5px}
+  footer .cols{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+  footer a:hover{color:var(--text)}
+
+  /* ---------- Cart drawer ---------- */
+  .overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.25s;z-index:90}
+  .overlay.show{opacity:1;pointer-events:auto}
+  .drawer{position:fixed;top:0;right:0;height:100%;width:min(400px,100%);background:var(--bg2);border-left:1px solid var(--border);transform:translateX(100%);transition:.28s;z-index:100;display:flex;flex-direction:column}
+  .drawer.show{transform:none}
+  .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:18px 20px;border-bottom:1px solid var(--border)}
+  .drawer-head h3{font-size:18px}
+  .close-x{background:none;border:none;color:var(--muted);font-size:24px;cursor:pointer;line-height:1}
+  .close-x:hover{color:var(--text)}
+  .drawer-items{flex:1;overflow-y:auto;padding:14px 20px;display:flex;flex-direction:column;gap:12px}
+  .citem{display:flex;gap:12px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px}
+  .citem .ic{width:46px;height:46px;border-radius:10px;display:grid;place-items:center;font-size:24px;flex-shrink:0}
+  .citem .info{flex:1;min-width:0}
+  .citem .info b{font-size:14px;display:block}
+  .citem .info span{color:var(--muted);font-size:12.5px}
+  .qty{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .qty button{width:24px;height:24px;border-radius:7px;border:1px solid var(--border);background:var(--bg2);color:var(--text);cursor:pointer}
+  .del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:17px;align-self:flex-start}
+  .del:hover{color:#ff6b6b}
+  .drawer-foot{padding:18px 20px;border-top:1px solid var(--border)}
+  .total-row{display:flex;justify-content:space-between;font-size:16px;margin-bottom:14px}
+  .total-row b{font-size:20px}
+  .drawer-foot .btn{width:100%;justify-content:center}
+  .cart-empty{color:var(--muted);text-align:center;margin-top:40px}
+
+  /* ---------- Modal ---------- */
+  .modal{position:fixed;inset:0;display:none;place-items:center;background:rgba(0,0,0,.6);z-index:110;padding:20px}
+  .modal.show{display:grid}
+  .modal-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);max-width:480px;width:100%;padding:28px;max-height:85vh;overflow-y:auto}
+  .modal-box h3{font-size:20px;margin-bottom:14px}
+  .modal-box p{color:var(--muted);font-size:14px;margin-bottom:10px}
+  .modal-box .sum{background:var(--card);border-radius:12px;padding:14px 16px;margin:14px 0;font-size:14px}
+  .modal-box .sum .row{display:flex;justify-content:space-between;padding:3px 0}
+  .pay-links{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+  .pay-links a{display:flex;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:14.5px;transition:.15s}
+  .pay-links a:hover{border-color:var(--accent)}
+  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--card2);border:1px solid var(--accent);padding:12px 22px;border-radius:99px;font-size:14px;z-index:120;opacity:0;transition:.3s;pointer-events:none}
+  .toast.show{transform:translateX(-50%);opacity:1}
+
+  @media(max-width:640px){
+    .search{display:none}
+    .hero{padding:46px 0 36px}
+    .toolbar select{margin-left:0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#"><span class="cube">📦</span><span>Soft<b>Box</b></span></a>
+    <div class="search"><input id="searchInput" type="search" placeholder="Поиск программ…" aria-label="Поиск программ"></div>
+    <button class="cart-btn" id="cartOpen">🛒 Корзина <span class="cart-count" id="cartCount" hidden>0</span></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Лицензионный софт <em>быстро и выгодно</em></h1>
+    <p>Программы для работы, творчества и игр. Ключи приходят на почту сразу после оплаты — без ожидания и посредников.</p>
+    <a class="btn btn-primary" href="#catalog">Перейти в каталог ↓</a>
+    &nbsp;
+    <a class="btn btn-ghost" href="#features">Почему мы</a>
+    <div class="hero-stats">
+      <div><b>1200+</b><span>довольных клиентов</span></div>
+      <div><b>2 мин</b><span>средняя выдача ключа</span></div>
+      <div><b>24/7</b><span>поддержка в Telegram</span></div>
+      <div><b>30 дней</b><span>гарантия возврата</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="catalog">
+  <div class="wrap">
+    <h2>Каталог</h2>
+    <p class="sub">Выберите категорию или воспользуйтесь поиском</p>
+    <div class="toolbar">
+      <div class="chips" id="chips"></div>
+      <select id="sortSel" aria-label="Сортировка">
+        <option value="pop">Сначала популярные</option>
+        <option value="asc">Сначала дешёвые</option>
+        <option value="desc">Сначала дорогие</option>
+        <option value="rate">По рейтингу</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="emptyMsg" hidden>Ничего не найдено 😕 Попробуйте изменить запрос.</div>
+  </div>
+</section>
+
+<section class="section" id="features">
+  <div class="wrap">
+    <h2>Почему выбирают SoftBox</h2>
+    <p class="sub">Покупать у нас — спокойно</p>
+    <div class="features">
+      <div class="feature"><div class="ic">⚡</div><h3>Мгновенная доставка</h3><p>Ключ и инструкция приходят на e-mail автоматически сразу после оплаты.</p></div>
+      <div class="feature"><div class="ic">🛡️</div><h3>Только официальные лицензии</h3><p>Работаем напрямую с разработчиками. Каждая активация — легальная.</p></div>
+      <div class="feature"><div class="ic">💳</div><h3>Удобная оплата</h3><p>Карты РФ, СБП и электронные кошельки — платите как удобно.</p></div>
+      <div class="feature"><div class="ic">🤝</div><h3>Поддержка 24/7</h3><p>Поможем с установкой и активацией в любое время суток.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap cols">
+    <div>© 2026 SoftBox — магазин лицензионных программ.<br>Продавцу: замените контакты на свои перед запуском.</div>
+    <div>
+      <a href="mailto:sales@softbox.example">sales@softbox.example</a> ·
+      <a href="https://t.me/softbox_support" target="_blank" rel="noopener">Telegram-поддержка</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Cart -->
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Корзина">
+  <div class="drawer-head"><h3>🛒 Корзина</h3><button class="close-x" id="cartClose" aria-label="Закрыть">×</button></div>
+  <div class="drawer-items" id="cartItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>Итого:</span><b id="cartTotal">0 ₽</b></div>
+    <button class="btn btn-primary" id="checkoutBtn">Оформить заказ</button>
+  </div>
+</aside>
+
+<!-- Checkout modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3>Оформление заказа</h3>
+    <p>Это демонстрационная витрина. Подключите оплату или оставьте заказы через контакты — ниже примеры вариантов.</p>
+    <div class="sum" id="orderSum"></div>
+    <div class="pay-links">
+      <a href="https://t.me/softbox_support" target="_blank" rel="noopener">✈️ Заказать через Telegram</a>
+      <a href="mailto:sales@softbox.example?subject=Заказ%20SoftBox">✉️ Заказать по e-mail</a>
+      <a href="#" id="yoomoney" title="Замените ссылкой на свою страницу оплаты">💳 Ссылка на оплату (ЮKassa / CloudPayments)</a>
+    </div>
+    <div class="pay-links"><a href="#" id="modalClose" style="justify-content:center">Закрыть</a></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const PRODUCTS = [
+  {id:1, name:"Antivirus Shield Pro 2026", cat:"Безопасность", icon:"🛡️", grad:"linear-gradient(135deg,#1e3c72,#2a5298)", desc:"Защита в реальном времени, антифишинг и защита от вымогателей. 1 ПК, 1 год.", price:1490, old:2490, rate:4.8, sold:512},
+  {id:2, name:"Graphix Studio Pro", cat:"Графика", icon:"🎨", grad:"linear-gradient(135deg,#f7971e,#ffd200)", desc:"Профессиональный редактор: слои, маски, вектор и растр. Пожизненная лицензия.", price:3990, old:6990, rate:4.9, sold:238},
+  {id:3, name:"SoundForge Audio 12", cat:"Аудио", icon:"🎧", grad:"linear-gradient(135deg,#7f00ff,#e100ff)", desc:"Запись, монтаж и мастеринг звука. 100+ эффектов и виртуальные инструменты.", price:2490, rate:4.7, sold:187},
+  {id:4, name:"CodeMaster IDE Ultimate", cat:"Разработка", icon:"⌨️", grad:"linear-gradient(135deg,#11998e,#38ef7d)", desc:"Умная IDE: автодополнение ИИ, отладка и 40+ языков. Для 2 разработчиков.", price:5490, rate:4.8, sold:154},
+  {id:5, name:"OfficePack Home 2026", cat:"Офис", icon:"📊", grad:"linear-gradient(135deg,#2193b0,#6dd5ed)", desc:"Текстовый редактор, таблицы и презентации. Офлайн-лицензия на 3 года.", price:2990, old:4490, rate:4.6, sold:341},
+  {id:6, name:"VideoCut Pro Studio", cat:"Видео", icon:"🎬", grad:"linear-gradient(135deg,#cb2d3e,#ef473a)", desc:"Монтаж 4K/8K, субтитры ИИ и готовые пресеты для соцсетей.", price:4490, old:5990, rate:4.7, sold:203},
+  {id:7, name:"DataRecover Ultra", cat:"Системные", icon:"🧰", grad:"linear-gradient(135deg,#41295a,#2f0743)", desc:"Восстановление данных с дисков и флешек. Глубокое сканирование и предпросмотр.", price:1990, rate:4.5, sold:276},
+  {id:8, name:"GameBoost Optimizer", cat:"Системные", icon:"🚀", grad:"linear-gradient(135deg,#00b09b,#96c93d)", desc:"Ускорение игр: очистка ОЗУ, режим фокуса и оптимизация настроек.", price:1290, rate:4.4, sold:429},
+  {id:9, name:"PasswordKeeper Max", cat:"Безопасность", icon:"🔐", grad:"linear-gradient(135deg,#373b44,#4286f4)", desc:"Менеджер паролей с шифрованием AES-256, автозаполнением и синхронизацией.", price:990, old:1590, rate:4.9, sold:618},
+  {id:10,name:"PDF Master Pro", cat:"Офис", icon:"📄", grad:"linear-gradient(135deg,#f857a6,#ff5858)", desc:"Редактирование PDF: текст, подписи, конвертация и объединение файлов.", price:1590, rate:4.6, sold:355},
+  {id:11,name:"StreamCast Recorder", cat:"Видео", icon:"📹", grad:"linear-gradient(135deg,#00c6ff,#0072ff)", desc:"Запись экрана и стриминг: игровые оверлеи, хром key и звук микрофонов.", price:3290, rate:4.7, sold:142},
+  {id:12,name:"Neural Assist AI", cat:"Разработка", icon:"🤖", grad:"linear-gradient(135deg,#654ea3,#eaafc8)", desc:"Локальный ИИ-ассистент: генерация кода, саммари документов, чат по файлам.", price:6990, rate:4.8, sold:97}
+];
+const CATS = ["Все", ...new Set(PRODUCTS.map(p=>p.cat))];
+const fmt = n => n.toLocaleString("ru-RU") + " ₽";
+
+let cart = {};
+try { cart = JSON.parse(localStorage.getItem("softbox_cart") || "{}"); } catch(e){ cart = {}; }
+const save = () => localStorage.setItem("softbox_cart", JSON.stringify(cart));
+
+const grid = document.getElementById("grid"), chipsEl = document.getElementById("chips");
+let activeCat = "Все", query = "", sortBy = "pop";
+
+CATS.forEach(c=>{
+  const b = document.createElement("button");
+  b.className = "chip" + (c==="Все" ? " active" : ""); b.textContent = c;
+  b.onclick = ()=>{ activeCat = c; document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active")); b.classList.add("active"); render(); };
+  chipsEl.appendChild(b);
+});
+document.getElementById("searchInput").addEventListener("input", e=>{ query = e.target.value.trim().toLowerCase(); render(); });
+document.getElementById("sortSel").addEventListener("change", e=>{ sortBy = e.target.value; render(); });
+
+function render(){
+  let items = PRODUCTS.filter(p =>
+    (activeCat==="Все" || p.cat===activeCat) &&
+    (p.name.toLowerCase().includes(query) || p.desc.toLowerCase().includes(query)));
+  if(sortBy==="asc") items.sort((a,b)=>a.price-b.price);
+  if(sortBy==="desc") items.sort((a,b)=>b.price-a.price);
+  if(sortBy==="rate") items.sort((a,b)=>b.rate-a.rate);
+  if(sortBy==="pop") items.sort((a,b)=>b.sold-a.sold);
+  grid.innerHTML = items.map(p=>`
+    <article class="card">
+      <div class="cover" style="background:${p.grad}">${p.icon}</div>
+      <div class="card-body">
+        <span class="tag">${p.cat}</span>
+        <h3>${p.name}</h3>
+        <p class="desc">${p.desc}</p>
+        <div class="stars">★★★★★ <small>${p.rate} · ${p.sold} продаж</small></div>
+        <div class="price-row">
+          <div class="price">${fmt(p.price)}<br><small>${p.old?`<s>${fmt(p.old)}</s>`:""}</small></div>
+          <button class="add" data-id="${p.id}">В корзину</button>
+        </div>
+      </div>
+    </article>`).join("");
+  document.getElementById("emptyMsg").hidden = items.length > 0;
+  grid.querySelectorAll(".add").forEach(b=>{
+    b.onclick = ()=>{ addToCart(+b.dataset.id); b.textContent="✓ Добавлено"; b.classList.add("done");
+      setTimeout(()=>{b.textContent="В корзину"; b.classList.remove("done");},900); };
+  });
+}
+
+function addToCart(id){
+  cart[id] = (cart[id]||0) + 1; save(); updateCartUI();
+  const p = PRODUCTS.find(x=>x.id===id);
+  toast(`«${p.name}» в корзине`);
+}
+function changeQty(id, d){
+  cart[id] = (cart[id]||0) + d;
+  if(cart[id] <= 0) delete cart[id];
+  save(); updateCartUI();
+}
+function updateCartUI(){
+  const count = Object.values(cart).reduce((s,q)=>s+q,0);
+  const badge = document.getElementById("cartCount");
+  badge.hidden = count === 0; badge.textContent = count;
+  const box = document.getElementById("cartItems");
+  if(count === 0){
+    box.innerHTML = `<div class="cart-empty">Корзина пуста<br>Добавьте программы из каталога 🛍️</div>`;
+    document.getElementById("cartTotal").textContent = "0 ₽";
+    return;
+  }
+  let total = 0;
+  box.innerHTML = Object.entries(cart).map(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id===+id); total += p.price*q;
+    return `<div class="citem">
+      <div class="ic" style="background:${p.grad}">${p.icon}</div>
+      <div class="info"><b>${p.name}</b><span>${fmt(p.price)} × ${q}</span>
+        <div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div>
+      </div>
+      <button class="del" onclick="changeQty(${id},-99)" title="Удалить">🗑</button>
+    </div>`;
+  }).join("");
+  document.getElementById("cartTotal").textContent = fmt(total);
+}
+function toast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(()=>t.classList.remove("show"), 2000);
+}
+
+const drawer = document.getElementById("drawer"), overlay = document.getElementById("overlay");
+const openCart = ()=>{ drawer.classList.add("show"); overlay.classList.add("show"); };
+const closeCart = ()=>{ drawer.classList.remove("show"); overlay.classList.remove("show"); };
+document.getElementById("cartOpen").onclick = openCart;
+document.getElementById("cartClose").onclick = closeCart;
+overlay.onclick = closeCart;
+document.addEventListener("keydown", e=>{ if(e.key==="Escape"){ closeCart(); closeModal(); } });
+
+const modal = document.getElementById("modal");
+const closeModal = ()=> modal.classList.remove("show");
+document.getElementById("checkoutBtn").onclick = ()=>{
+  if(Object.keys(cart).length === 0){ toast("Корзина пуста"); return; }
+  let total = 0, rows = "";
+  Object.entries(cart).forEach(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id===+id); total += p.price*q;
+    rows += `<div class="row"><span>${p.name} × ${q}</span><span>${fmt(p.price*q)}</span></div>`;
+  });
+  document.getElementById("orderSum").innerHTML = rows + `<div class="row" style="border-top:1px solid var(--border);margin-top:6px;padding-top:8px"><b>Итого</b><b>${fmt(total)}</b></div>`;
+  closeCart(); modal.classList.add("show");
+};
+document.getElementById("modalClose").onclick = e=>{ e.preventDefault(); closeModal(); };
+modal.addEventListener("click", e=>{ if(e.target === modal) closeModal(); });
+
+render(); updateCartUI();
+</script>
+</body>
+</html>

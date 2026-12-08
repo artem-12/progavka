@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="yandex-verification" content="e9c45ad10f09fd52">
+<title>Рекламодателям — размещение на ПрогаЛавке</title>
+<meta name="description" content="Разместите продукт на ПрогаЛавке: карточка в каталоге программ для Windows и Android, баннерные блоки и упоминания. Прямой контакт с владельцем сайта, условия по договорённости.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<style>
+  :root{
+    --bg:#0b0e17; --bg2:#111527; --card:#161b2e; --card2:#1c2340;
+    --text:#e8ecf8; --muted:#9aa3c0; --accent:#6c5ce7; --accent2:#00d2ff;
+    --green:#2ecc71; --yellow:#ffd166; --border:#252d4a; --radius:16px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",system-ui,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(11,14,23,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+  .nav{display:flex;align-items:center;gap:16px;padding:14px 0}
+  .logo{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;white-space:nowrap}
+  .logo .cube{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-size:18px}
+  .logo b{background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:18px;margin-left:auto;font-size:14.5px;color:var(--muted)}
+  .nav-links a:hover{color:var(--text)}
+  @media(max-width:700px){.nav-links{display:none}}
+
+  .hero{padding:64px 0 46px;background:
+    radial-gradient(600px 300px at 15% 20%,rgba(108,92,231,.25),transparent 60%),
+    radial-gradient(500px 280px at 85% 30%,rgba(0,210,255,.18),transparent 60%)}
+  .hero h1{font-size:clamp(28px,4.6vw,48px);font-weight:800;max-width:820px;line-height:1.15}
+  .hero h1 em{font-style:normal;background:linear-gradient(90deg,var(--accent2),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{margin:16px 0 28px;color:var(--muted);font-size:17px;max-width:620px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:99px;border:none;cursor:pointer;font-size:15px;font-weight:600;transition:.2s}
+  .btn-primary{background:linear-gradient(90deg,var(--accent),#8e7bff);color:#fff}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,92,231,.4)}
+  .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+  .btn-ghost:hover{border-color:var(--accent2)}
+
+  .section{padding:48px 0}
+  .section h2{font-size:29px;margin-bottom:6px}
+  .section .sub{color:var(--muted);margin-bottom:24px}
+
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;counter-reset:step}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;position:relative}
+  .step:before{counter-increment:step;content:counter(step);position:absolute;top:-14px;left:20px;width:30px;height:30px;border-radius:99px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;font-size:15px}
+  .step h3{font-size:15.5px;margin:8px 0 6px}
+  .step p{color:var(--muted);font-size:13.5px}
+  .note{margin-top:18px;padding:14px 18px;border-radius:12px;background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.25);color:#e8d9ae;font-size:13.5px}
+
+  .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+  .feature{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:24px}
+  .feature .ic{font-size:28px;margin-bottom:10px}
+  .feature h3{font-size:15.5px;margin-bottom:6px}
+  .feature p{color:var(--muted);font-size:13.5px}
+
+  footer{border-top:1px solid var(--border);padding:32px 0;margin-top:36px;color:var(--muted);font-size:13.5px}
+  footer a{color:var(--accent2)}
+  footer a:hover{text-decoration:underline}
+
+  .nav{position:relative}
+  .hero-cta{margin-top:46px}
+  .custom-cta{margin-top:22px}
+  .contact-pop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:0 14px 38px rgba(0,0,0,.5);z-index:60;min-width:260px;max-width:calc(100vw - 40px)}
+  .contact-pop .cp-title{font-size:13px;color:var(--muted)}
+  .contact-pop .cp-email{display:block;font-size:18px;font-weight:700;color:var(--accent2);margin:8px 0 6px;user-select:all;-webkit-user-select:all;cursor:text;word-break:break-all}
+  .contact-pop .cp-hint{font-size:12px;color:var(--muted)}
+  .mail-select{user-select:all;-webkit-user-select:all;cursor:text;color:var(--accent2);border-bottom:1px dashed var(--accent2)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html"><span class="cube">📦</span><span>Прога<b>Лавка</b></span></a>
+    <nav class="nav-links">
+      <a href="index.html#catalog">Каталог</a>
+      <a href="index.html#how">Как купить</a>
+      <a href="index.html#about">О магазине</a>
+      <a href="custom.html">На заказ</a>
+      <a href="ads.html">Рекламодателям</a>
+      <a href="#" id="contactToggle">Контакты</a>
+    </nav>
+    <div class="contact-pop" id="contactPop" hidden>
+      <div class="cp-title">Напишите нам на почту:</div>
+      <span class="cp-email" id="cpEmail">spam821@bk.ru</span>
+      <div class="cp-hint">Один клик по адресу — он выделится целиком. Скопируйте (Ctrl+C) и вставьте в почтовую программу.</div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Рекламодателям</h1>
+    <p>Разместите свой продукт там, где его ищут: аудитория ПрогаЛавки — люди, которые прямо сейчас выбирают программы для Windows и Android.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary cta-order">Разместить рекламу</button>
+      &nbsp;
+      <a class="btn btn-ghost" href="index.html">← На главную</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Почему это работает</h2>
+    <p class="sub">Три причины разместить продукт именно здесь</p>
+    <div class="features">
+      <div class="feature"><div class="ic">🎯</div><h3>Тёплая аудитория</h3><p>На сайт приходят с целью: найти и выбрать программу. Это не «холодный» баннерный трафик, а люди с реальным интересом к софту.</p></div>
+      <div class="feature"><div class="ic">📦</div><h3>Тематическое размещение</h3><p>Ваш продукт стоит рядом с релевантными утилитами — размещение выглядит естественно для пользователя и даёт честный отклик.</p></div>
+      <div class="feature"><div class="ic">🤝</div><h3>Напрямую у владельца</h3><p>Без агрегаторов и посредников: условия, сроки и правки согласовываете с тем, кто реально делает и ведёт сайт.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Форматы размещения</h2>
+    <p class="sub">Что можно разместить на сайте</p>
+    <div class="features">
+      <div class="feature"><div class="ic">🗂</div><h3>Карточка в каталоге</h3><p>Полноценная карточка вашего продукта среди программ: описание и кнопка-ссылка — в том же формате, что и у остальных товаров.</p></div>
+      <div class="feature"><div class="ic">🖼</div><h3>Баннерный блок</h3><p>Блок на страницах сайта в заметном месте. Оформление согласовываем: под общий стиль сайта или из ваших материалов.</p></div>
+      <div class="feature"><div class="ic">📝</div><h3>Упоминание в материалах</h3><p>Честный обзор или интеграция в описаниях и материалах сайта — для продуктов, которые подходят по сути.</p></div>
+      <div class="feature"><div class="ic">📊</div><h3>Пакет</h3><p>Карточка в каталоге плюс баннер — вместе, по договорной цене.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Как разместиться</h2>
+    <p class="sub">Четыре простых шага</p>
+    <div class="steps">
+      <div class="step"><h3>Напишите</h3><p>Расскажите: что за продукт, для кого он и какая цель — заявки, установки или продажи. Если есть сайт или презентация, пришлите ссылку.</p></div>
+      <div class="step"><h3>Материалы</h3><p>Пришлите описание, логотип и ссылку. Если материалов нет — поможем с оформлением под стиль сайта.</p></div>
+      <div class="step"><h3>Согласование</h3><p>Обсудим формат, сроки и стоимость; условия фиксируем в переписке — без скрытых пунктов.</p></div>
+      <div class="step"><h3>Размещение</h3><p>Реклама появляется на сайте. После запуска можно обсудить отклик и корректировки.</p></div>
+    </div>
+    <div class="note">✅ Размещаю только продукты, которые могу честно рекомендовать: сомнительные офферы и «лёгкий заработок» не размещаю — это в интересах и аудитории, и рекламодателя.</div>
+    <div class="custom-cta">
+      <button class="btn btn-primary cta-order">Разместить рекламу</button>&nbsp;<a class="btn btn-ghost" href="index.html">← На главную</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 ПрогаЛавка — витрина разработок. Вопросы и заказы:
+    <span class="mail-select" title="Выделите и скопируйте">spam821@bk.ru</span> ·
+    оплата и выдача файлов: <a href="https://dobrofile.ru" target="_blank" rel="noopener">DobroFile</a>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Рекламодателям — ПрогаЛавка",
+  "description": "Размещение рекламы на сайте ПрогаЛавка: карточка продукта в каталоге программ, баннерные блоки и упоминания в материалах.",
+  "url": "https://artem-12.github.io/progavka/ads.html",
+  "inLanguage": "ru",
+  "isPartOf": {"@type": "WebSite", "name": "ПрогаЛавка", "url": "https://artem-12.github.io/progavka/"}
+}
+</script>
+<script>
+const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
+contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
+document.querySelectorAll(".cta-order").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;}));
+document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
+</script>
+</body>
+</html>

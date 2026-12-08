@@ -387,10 +387,10 @@ modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("s
 document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remove("show");});
 
 
-const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
-contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
+const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle"),cpSubject=document.getElementById("cpSubject"),cpSubjectText=document.getElementById("cpSubjectText");
+contactToggle.addEventListener("click",e=>{e.preventDefault();cpSubject.hidden=true;contactPop.hidden=!contactPop.hidden;});
 document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){contactPop.hidden=true;cpSubject.hidden=true;}});
 render();
 </script>
 </body>

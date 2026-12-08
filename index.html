@@ -206,35 +206,7 @@
   </div>
 </section>
 
-<section class="section" id="custom">
-  <div class="wrap">
-    <h2>Программы на заказ</h2>
-    <p class="sub">Нужна своя программа? Разработаю с нуля — под вашу задачу, а не «коробку»</p>
-    <div class="features">
-      <div class="feature"><div class="ic">🖥️</div><h3>Windows-программы</h3><p>Утилиты, панели управления, учётные и торговые системы, работа с устройствами — C# и C++.</p></div>
-      <div class="feature"><div class="ic">📱</div><h3>Android-приложения</h3><p>Трекеры, утилиты, игры — с упором на простоту и автономную работу.</p></div>
-      <div class="feature"><div class="ic">🤖</div><h3>ИИ и автоматизация</h3><p>Локальные нейросети, голосовые помощники, боты и скрипты, которые экономят часы работы.</p></div>
-      <div class="feature"><div class="ic">🔌</div><h3>Интеграции с сервисами</h3><p>Яндекс Алиса, биржевые API, железо и данные — подключу то, что нужно вашему делу.</p></div>
-    </div>
-    <div class="note">💡 Как это работает: опишите задачу письмом — обсудим детали, назову срок и стоимость. Отвечаю лично; правки до результата входят в работу.</div>
-    <div class="custom-cta"><button class="btn btn-primary" id="customOrder">Обсудить заказ</button>&nbsp;<a class="btn btn-ghost" href="custom.html">Подробнее о разработке →</a></div>
-  </div>
-</section>
 
-<section class="section" id="ads">
-  <div class="wrap">
-    <h2>Рекламодателям</h2>
-    <p class="sub">Разработчикам и владельцам сервисам — расскажите о своём продукте аудитории ПрогаЛавки</p>
-    <div class="features">
-      <div class="feature"><div class="ic">🎯</div><h3>Целевая аудитория</h3><p>Посетители сайта ищут программы и утилиты для Windows и Android — тёплая аудитория с реальным интересом к софту.</p></div>
-      <div class="feature"><div class="ic">📦</div><h3>Форматы размещения</h3><p>Карточка вашего продукта в каталоге, баннерный блок на страницах, упоминание в материалах сайта — обсудим любой формат.</p></div>
-      <div class="feature"><div class="ic">🤝</div><h3>Прямой контакт</h3><p>Без агрегаторов и посредников: условия согласовываете напрямую с владельцем сайта, решения быстрые.</p></div>
-      <div class="feature"><div class="ic">⚡</div><h3>Быстрый запуск</h3><p>От первого письма до размещения обычно проходит несколько дней — всё обсуждаем в переписке.</p></div>
-    </div>
-    <div class="note">💼 Стоимость и условия — по договорённости. Напишите, что хотите разместить — обсудим формат, сроки и цену.</div>
-    <div class="custom-cta"><button class="btn btn-primary" id="adsOrder">Разместить рекламу</button>&nbsp;<a class="btn btn-ghost" href="ads.html">Подробнее о размещении →</a></div>
-  </div>
-</section>
 
 <footer>
   <div class="wrap">
@@ -414,8 +386,6 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remo
 
 const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
 contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
-const customOrderBtn=document.getElementById("customOrder");if(customOrderBtn)customOrderBtn.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;});
-const adsOrderBtn=document.getElementById("adsOrder");if(adsOrderBtn)adsOrderBtn.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;});
 document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
 render();

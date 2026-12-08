@@ -139,6 +139,7 @@
       <a href="#how">Как купить</a>
       <a href="#about">О магазине</a>
       <a href="#custom">На заказ</a>
+      <a href="#ads">Рекламодателям</a>
       <a href="#" id="contactToggle">Контакты</a>
     </nav>
     <div class="contact-pop" id="contactPop" hidden>
@@ -217,6 +218,21 @@
     </div>
     <div class="note">💡 Как это работает: опишите задачу письмом — обсудим детали, назову срок и стоимость. Отвечаю лично; правки до результата входят в работу.</div>
     <div class="custom-cta"><button class="btn btn-primary" id="customOrder">Обсудить заказ</button></div>
+  </div>
+</section>
+
+<section class="section" id="ads">
+  <div class="wrap">
+    <h2>Рекламодателям</h2>
+    <p class="sub">Разработчикам и владельцам сервисам — расскажите о своём продукте аудитории ПрогаЛавки</p>
+    <div class="features">
+      <div class="feature"><div class="ic">🎯</div><h3>Целевая аудитория</h3><p>Посетители сайта ищут программы и утилиты для Windows и Android — тёплая аудитория с реальным интересом к софту.</p></div>
+      <div class="feature"><div class="ic">📦</div><h3>Форматы размещения</h3><p>Карточка вашего продукта в каталоге, баннерный блок на страницах, упоминание в материалах сайта — обсудим любой формат.</p></div>
+      <div class="feature"><div class="ic">🤝</div><h3>Прямой контакт</h3><p>Без агрегаторов и посредников: условия согласовываете напрямую с владельцем сайта, решения быстрые.</p></div>
+      <div class="feature"><div class="ic">⚡</div><h3>Быстрый запуск</h3><p>От первого письма до размещения обычно проходит несколько дней — всё обсуждаем в переписке.</p></div>
+    </div>
+    <div class="note">💼 Стоимость и условия — по договорённости. Напишите, что хотите разместить — обсудим формат, сроки и цену.</div>
+    <div class="custom-cta"><button class="btn btn-primary" id="adsOrder">Разместить рекламу</button></div>
   </div>
 </section>
 
@@ -399,6 +415,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remo
 const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
 contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
 const customOrderBtn=document.getElementById("customOrder");if(customOrderBtn)customOrderBtn.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;});
+const adsOrderBtn=document.getElementById("adsOrder");if(adsOrderBtn)adsOrderBtn.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;});
 document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
 render();

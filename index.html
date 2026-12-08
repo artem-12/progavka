@@ -119,6 +119,9 @@
 
   .nav{position:relative}
   .hero-cta{margin-top:46px}
+  .plat{display:inline-block;white-space:nowrap}
+  .plat svg{width:.85em;height:.85em;vertical-align:-.08em;margin-right:.22em}
+  .custom-cta{margin-top:22px}
   .contact-pop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:0 14px 38px rgba(0,0,0,.5);z-index:60;min-width:260px;max-width:calc(100vw - 40px)}
   .contact-pop .cp-title{font-size:13px;color:var(--muted)}
   .contact-pop .cp-email{display:block;font-size:18px;font-weight:700;color:var(--accent2);margin:8px 0 6px;user-select:all;-webkit-user-select:all;cursor:text;word-break:break-all}
@@ -135,6 +138,7 @@
       <a href="#catalog">Каталог</a>
       <a href="#how">Как купить</a>
       <a href="#about">О магазине</a>
+      <a href="#custom">На заказ</a>
       <a href="#" id="contactToggle">Контакты</a>
     </nav>
     <div class="contact-pop" id="contactPop" hidden>
@@ -147,7 +151,7 @@
 
 <section class="hero">
   <div class="wrap">
-    <h1>Программы и утилиты — <em>сделано с душой</em></h1>
+    <h1>Всё для <em class="plat"><svg class="ic-win" viewBox="0 0 24 24" aria-hidden="true"><g fill="#0078D4"><rect x="3" y="3" width="8" height="8" rx="1.2"/><rect x="13" y="3" width="8" height="8" rx="1.2"/><rect x="3" y="13" width="8" height="8" rx="1.2"/><rect x="13" y="13" width="8" height="8" rx="1.2"/></g></svg>Windows</em> и <em class="plat"><svg class="ic-and" viewBox="0 0 24 24" aria-hidden="true"><g stroke="#3DDC84" stroke-width="1.4" stroke-linecap="round"><path d="M7.3 6.6 5.9 4.2"/><path d="M16.7 6.6 18.1 4.2"/></g><path fill="#3DDC84" d="M4 13.5a8 8 0 0 1 16 0Z"/><circle cx="9.3" cy="10.3" r="1" fill="#10142a"/><circle cx="14.7" cy="10.3" r="1" fill="#10142a"/></svg>Android</em></h1>
         <div class="hero-cta">
       <a class="btn btn-primary" href="#catalog">Смотреть каталог ↓</a>
       &nbsp;
@@ -201,6 +205,21 @@
   </div>
 </section>
 
+<section class="section" id="custom">
+  <div class="wrap">
+    <h2>Программы на заказ</h2>
+    <p class="sub">Нужна своя программа? Разработаю с нуля — под вашу задачу, а не «коробку»</p>
+    <div class="features">
+      <div class="feature"><div class="ic">🖥️</div><h3>Windows-программы</h3><p>Утилиты, панели управления, учётные и торговые системы, работа с устройствами — C# и C++.</p></div>
+      <div class="feature"><div class="ic">📱</div><h3>Android-приложения</h3><p>Трекеры, утилиты, игры — с упором на простоту и автономную работу.</p></div>
+      <div class="feature"><div class="ic">🤖</div><h3>ИИ и автоматизация</h3><p>Локальные нейросети, голосовые помощники, боты и скрипты, которые экономят часы работы.</p></div>
+      <div class="feature"><div class="ic">🔌</div><h3>Интеграции с сервисами</h3><p>Яндекс Алиса, биржевые API, железо и данные — подключу то, что нужно вашему делу.</p></div>
+    </div>
+    <div class="note">💡 Как это работает: опишите задачу письмом — обсудим детали, назову срок и стоимость. Отвечаю лично; правки до результата входят в работу.</div>
+    <div class="custom-cta"><button class="btn btn-primary" id="customOrder">Обсудить заказ</button></div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     © 2026 ПрогаЛавка — витрина разработок. Вопросы и заказы:
@@ -217,6 +236,30 @@
   </div>
 </div>
 
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "ПрогаЛавка",
+      "url": "https://artem-12.github.io/progavka/",
+      "description": "Магазин программ и утилит для Windows и Android, разработка программ на заказ",
+      "inLanguage": "ru"
+    },
+    {
+      "@type": "ItemList",
+      "itemListElement": [
+        {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"Худеем — счётчик калорий, меню на неделю и дневник веса","description":"Приложение для Android: расчёт нормы калорий, меню на 7 дней из простых блюд, дневник веса и замеров. Работает офлайн, без разрешений.","image":"https://artem-12.github.io/progavka/img/hudem-hero.png","offers":{"@type":"Offer","price":200,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=06af2d4ae"}}},
+        {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"ИИ-трейдер Т-Инвестиции — обучение и аккуратная торговля на MOEX","description":"Настольная программа для Windows: три режима — обучение, песочница, реальный счёт; локальный ИИ на llama.cpp; биржевые заявки Т-Инвестиций.","image":"https://artem-12.github.io/progavka/img/tbot-shot.png"}},
+        {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"PowerMeter — мощность компьютера в реальном времени","description":"Показывает потребление ватт в реальном времени, расход в кВт·ч и рублях. Один файл, офлайн.","image":"https://artem-12.github.io/progavka/img/powermeter-hero.png","offers":{"@type":"Offer","price":100,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=557496aec"}}},
+        {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Русификатор интерфейса LM Studio — 3167 фраз","description":"Полный русский интерфейс LM Studio 0.3–0.4: окна, системное меню, трей, подсказки.","image":"https://artem-12.github.io/progavka/img/lmstudio-after.png","offers":{"@type":"Offer","price":100,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=2c8508dbf"}}},
+        {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}}
+      ]
+    }
+  ]
+}
+</script>
 <script>
 const CONTACT = "spam821@bk.ru";
 const P = [
@@ -355,6 +398,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")modal.classList.remo
 
 const contactPop=document.getElementById("contactPop"),contactToggle=document.getElementById("contactToggle");
 contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=!contactPop.hidden;});
+const customOrderBtn=document.getElementById("customOrder");if(customOrderBtn)customOrderBtn.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;});
 document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
 render();

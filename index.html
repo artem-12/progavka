@@ -125,6 +125,9 @@
   .contact-pop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 20px;box-shadow:0 14px 38px rgba(0,0,0,.5);z-index:60;min-width:260px;max-width:calc(100vw - 40px)}
   .contact-pop .cp-title{font-size:13px;color:var(--muted)}
   .contact-pop .cp-email{display:block;font-size:18px;font-weight:700;color:var(--accent2);margin:8px 0 6px;user-select:all;-webkit-user-select:all;cursor:text;word-break:break-all}
+  .contact-pop .cp-subject{display:block;font-size:13.5px;margin:0 0 8px;color:var(--text);word-break:break-word}
+  .contact-pop .cp-slabel{color:var(--muted);font-size:12.5px}
+  .contact-pop #cpSubjectText{user-select:all;-webkit-user-select:all;cursor:text;font-weight:600;color:var(--accent2)}
   .contact-pop .cp-hint{font-size:12px;color:var(--muted)}
   .mail-select{user-select:all;-webkit-user-select:all;cursor:text;color:var(--accent2);border-bottom:1px dashed var(--accent2)}
 </style>
@@ -145,7 +148,8 @@
     <div class="contact-pop" id="contactPop" hidden>
       <div class="cp-title">Напишите нам на почту:</div>
       <span class="cp-email" id="cpEmail">spam821@bk.ru</span>
-      <div class="cp-hint">Один клик по адресу — он выделится целиком. Скопируйте (Ctrl+C) и вставьте в почтовую программу.</div>
+      <div class="cp-subject" id="cpSubject" hidden><span class="cp-slabel">Тема письма:</span> <span id="cpSubjectText"></span></div>
+      <div class="cp-hint">Один клик по адресу или теме — выделится целиком. Скопируйте (Ctrl+C) и вставьте в почтовую программу.</div>
     </div>
   </div>
 </header>
@@ -339,7 +343,6 @@ const grid = document.getElementById("grid"), chipsEl = document.getElementById(
 });
 document.getElementById("searchInput").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render();});
 
-function orderMail(p){ return "mailto:"+CONTACT+"?subject="+encodeURIComponent("Заказ: "+p.name); }
 
 function render(){
   let items=P.filter(p=>(activeCat==="Все"||PLAT_RU[p.plat]===activeCat)&&
@@ -354,7 +357,7 @@ function render(){
         <ul class="feats">${p.feats.slice(0,3).map(f=>`<li>${f}</li>`).join("")}</ul>
         <div class="price-row">
           <div class="price">${p.price?p.price:"Цена по запросу"}${p.price?"":`<small>${PLAT_RU[p.plat]}</small>`}</div>
-          ${p.buy?`<a class="buy" href="${p.buy}" target="_blank" rel="noopener">Купить</a>`:`<button class="order" onclick="location.href='${orderMail(p).replace(/'/g,"\\'")}'">Заказать</button>`}
+          ${p.buy?`<a class="buy" href="${p.buy}" target="_blank" rel="noopener">Купить</a>`:`<button class="order" data-order="${p.name}">Заказать</button>`}
           <button class="more" onclick="openModal('${p.id}')">Подробнее</button>
         </div>
       </div>
@@ -374,7 +377,7 @@ function openModal(id){
   if(p.detail.note) html+=`<div class="mnote">⚠️ ${p.detail.note}</div>`;
   html+=`<div class="modal-buy"><div class="price">${p.price?p.price:"Цена по запросу"}</div>`+
     (p.buy?`<a class="buy" href="${p.buy}" target="_blank" rel="noopener">Купить на DobroFile</a>`
-          :`<button class="order" onclick="location.href='${orderMail(p).replace(/'/g,"\\'")}'">Заказать по почте</button>`)+
+          :`<button class="order" data-order="${p.name}">Заказать</button>`)+
     `</div>`;
   document.getElementById("mBody").innerHTML=html;
   modal.classList.add("show");

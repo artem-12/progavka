@@ -74,6 +74,19 @@
   .contact-pop .cp-hint{font-size:12px;color:var(--muted)}
   .mail-select{user-select:all;-webkit-user-select:all;cursor:text;color:var(--accent2);border-bottom:1px dashed var(--accent2)}
 </style>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115004775', 'ym');
+
+    ym(115004775, 'init', {ssr:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/115004775" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
 </head>
 <body>
 
@@ -175,6 +188,17 @@ contactToggle.addEventListener("click",e=>{e.preventDefault();contactPop.hidden=
 document.querySelectorAll(".cta-order").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();contactPop.hidden=false;}));
 document.addEventListener("click",e=>{if(!contactPop.hidden&&!contactPop.contains(e.target)&&e.target!==contactToggle)contactPop.hidden=true;});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")contactPop.hidden=true;});
+</script>
+<script>
+(function(){
+  var ID = 115004775;
+  function goal(name){ try { if (window.ym) ym(ID, 'reachGoal', name); } catch(e){} }
+  document.addEventListener('click', function(e){
+    var el = (e.target && e.target.closest) ? e.target.closest('.cta-order') : null;
+    if (!el) return;
+    goal('order_click');
+  }, true);
+})();
 </script>
 </body>
 </html>

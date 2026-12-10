@@ -179,7 +179,7 @@
       <a class="btn btn-ghost" href="#how">Как купить</a>
     </div>
     <div class="hero-stats">
-      <div><b>5</b><span>товаров в каталоге</span></div>
+      <div><b>6</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
       <div><b>офлайн</b><span>большинству не нужен интернет</span></div>
       <div><b>бесплатно</b><span>обновления для покупателей</span></div>
@@ -262,7 +262,8 @@
         {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"ИИ-трейдер Т-Инвестиции — обучение и аккуратная торговля на MOEX","description":"Настольная программа для Windows: три режима — обучение, песочница, реальный счёт; локальный ИИ на llama.cpp; биржевые заявки Т-Инвестиций.","image":"https://artem-12.github.io/progavka/img/tbot-shot.png"}},
         {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"PowerMeter — мощность компьютера в реальном времени","description":"Показывает потребление ватт в реальном времени, расход в кВт·ч и рублях. Один файл, офлайн.","image":"https://artem-12.github.io/progavka/img/powermeter-hero.png","offers":{"@type":"Offer","price":100,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=557496aec"}}},
         {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Русификатор интерфейса LM Studio 1.2 — 3454 фразы","description":"Полный русский интерфейс LM Studio 0.3–0.4: окна, системное меню, трей, подсказки. Пакет 1.2.","image":"https://artem-12.github.io/progavka/img/lmstudio-after.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=aed9d3eab"}}},
-        {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}}
+        {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}},
+        {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}}
       ]
     }
   ]
@@ -351,6 +352,20 @@ const P = [
    {h:"Что нужно", t:"Windows 10/11 и OAuth-токен Яндекса (инструкция по получению — в приложении). Токен кладётся в файл token.txt одной строкой."}],
   note:"Цена — уточняйте по почте.",
   shots:[]}},
+ {id:"rx4diag", plat:"windows", name:"rx4diag — диагностика Renault Scenic II через адаптер J2534",
+  tags:["Windows 10/11 x86","CAN + K-линия","SRS и BSM"],
+  cover:"img/rx4diag-hero.png", fit:"cover",
+  desc:"Программа для адаптера Tactrix Openport 2.0: ошибки, live-параметры, блок подушек и блок комфорта — с автоподбором протокола и адреса блока.",
+  feats:["CAN (ISO 15765-4 / UDS) и K-линия (KWP2000): протокол, скорость и адрес блока подбираются сами","Раздел SRS: ошибки, идентификация, чтение и стирание данных об ударе — с подтверждением перед операцией","Раздел BSM: ошибки и 12 функций комфорта с показом «было / станет» и контрольным чтением после записи","«Послушать шину» на 500k, 250k и 125k: сразу видно — «по проводам тишина» или «шина живая, адреса не те»"],
+  price:"500 ₽", buy:"https://dobrofile.ru/?s=188d042cd",
+  detail:{
+   full:"C++ (Win32, x86) для адаптера Tactrix Openport 2.0 с драйвером MCU Innovations / OPTA: оболочка для Windows 11 и консольная версия на одном ядре. Адаптер в поставку не входит.",
+   blocks:[
+    {h:"Что умеет", t:"• Три вкладки: «Диагностика» (поиск блоков, ошибки, live-параметры, скан DID, сессия, сброс, доступ 0x27), «Подушки (SRS)», «Комфорт (BSM / UCH)».\n• Автоподбор канала, протокола, битрейта и формата кадра: список адресов — это список перебора, блок находится по ответу.\n• «Послушать шину» различает «по проводам тишина» (зажигание, пины 6/14 и 7, питание на 16-м пине) и «шина живая, но адреса не те»; скан будит блоки кадром 3E 00.\n• Журнал каждой операции: какая DLL открыта, какая прошивка адаптера, на какой скорости слушали шину.\n• Проверка без машины: адаптер виден, протоколы отвечают, блоки честно не находятся."},
+    {h:"Что нужно и как поставить", t:"Адаптер Tactrix Openport 2.0 (не в комплекте) с 32-битной DLL opta_j2534_0404_tactrix.dll, Windows 10 или 11 (программа 32-битная, проверялась на Windows 11 Pro), в машине включено зажигание.\n\nРаспакуйте архив, один раз пропишите адаптер — setup_driver.ps1 от администратора или официальный установщик Tactrix, проверьте окружение check_env.ps1 и запустите rx4diag.exe: установка не нужна. Если адаптера нет в списке — кнопка «Указать DLL…», путь сохраняется в rx4diag.ini."},
+    {h:"Честно про границы", t:"Адреса блоков, часть DID и идентификаторов процедур — списки для перебора, а не подтверждённые данные по конкретной машине; реальный обмен по K-линии на RX4 не проверялся; алгоритма seed→key нет намеренно (после 2–3 неверных ключей блок уходит в блокировку минут на 10). Драйвер адаптера не принимает фильтры, поэтому программа отбирает кадры по CanId сама. J1850 и CAN-FD этим адаптером недоступны."}],
+   note:"rx4diag — самостоятельная разработка и не является продуктом Renault; Renault и Scenic — товарные знаки их правообладателей. Работы с подушками, тормозами и рулевым управлением выполняет специалист; стирание записи об ударе меняет историю блока подушек. Архив 872 138 байт, SHA-256 7C969F35ECA9CBF53B9B40A552459069FB7ADB4501A9615F06FC2536FF86C9B9 — контрольные суммы всех файлов в репозитории github.com/artem-12/rx4diag",
+   shots:["img/rx4diag-start.png","img/rx4diag-diagnostics.png","img/rx4diag-bsm.png"]}},
 ];
 
 const PLAT_RU = {windows:"Windows", android:"Android"};

@@ -179,7 +179,7 @@
       <a class="btn btn-ghost" href="#how">Как купить</a>
     </div>
     <div class="hero-stats">
-      <div><b>6</b><span>товаров в каталоге</span></div>
+      <div><b>7</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
       <div><b>офлайн</b><span>большинству не нужен интернет</span></div>
       <div><b>бесплатно</b><span>обновления для покупателей</span></div>
@@ -263,7 +263,8 @@
         {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"PowerMeter — мощность компьютера в реальном времени","description":"Показывает потребление ватт в реальном времени, расход в кВт·ч и рублях. Один файл, офлайн.","image":"https://artem-12.github.io/progavka/img/powermeter-hero.png","offers":{"@type":"Offer","price":100,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=557496aec"}}},
         {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Русификатор интерфейса LM Studio 1.2 — 3454 фразы","description":"Полный русский интерфейс LM Studio 0.3–0.4: окна, системное меню, трей, подсказки. Пакет 1.2.","image":"https://artem-12.github.io/progavka/img/lmstudio-after.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=aed9d3eab"}}},
         {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}},
-        {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}}
+        {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}},
+        {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}}}
       ]
     }
   ]
@@ -366,6 +367,20 @@ const P = [
     {h:"Честно про границы", t:"Адреса блоков, часть DID и идентификаторов процедур — списки для перебора, а не подтверждённые данные по конкретной машине; реальный обмен по K-линии на RX4 не проверялся; алгоритма seed→key нет намеренно (после 2–3 неверных ключей блок уходит в блокировку минут на 10). Драйвер адаптера не принимает фильтры, поэтому программа отбирает кадры по CanId сама. J1850 и CAN-FD этим адаптером недоступны."}],
    note:"rx4diag — самостоятельная разработка и не является продуктом Renault; Renault и Scenic — товарные знаки их правообладателей. Работы с подушками, тормозами и рулевым управлением выполняет специалист; стирание записи об ударе меняет историю блока подушек. Архив 872 138 байт, SHA-256 7C969F35ECA9CBF53B9B40A552459069FB7ADB4501A9615F06FC2536FF86C9B9 — контрольные суммы всех файлов в репозитории github.com/artem-12/rx4diag",
    shots:["img/rx4diag-start.png","img/rx4diag-diagnostics.png","img/rx4diag-bsm.png"]}},
+ {id:"winsweep", plat:"windows", name:"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона",
+  tags:["Windows 10/11 x64","чистильщик","Android через USB"],
+  cover:"img/winsweep-hero.png", fit:"cover",
+  desc:"Освобождает место на ПК и телефоне: временные файлы с размерами до удаления, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы.",
+  feats:["Ничего не удаляется без подтверждения; личные файлы и закладки браузеров не затрагиваются","Мусорный реестр — с автоматической резервной копией part_NN.reg до изменений","Автозагрузка отключается переименованием: включение обратимо","Android: кэш приложений, крупные файлы и встроенная реклама удаляются обратимо (pm uninstall --user 0)"],
+  price:"400 ₽", buy:"https://dobrofile.ru/?s=a9f8bcf27",
+  detail:{
+   full:"Очистка и оптимизация Windows-ПК и Android-телефона через USB. В комплекте установщик и портативная версия — работает без установки.",
+   blocks:[
+    {h:"Что чистит на компьютере", t:"• Временные файлы, кэш браузеров (Chrome, Edge, Яндекс, Firefox, Opera), миниатюры, отчёты об ошибках (WER), кэш обновлений Windows, Prefetch, корзина, DNS-кэш, папки Old — размеры показываются до удаления.\n• «Просчитать размеры» ничего не удаляет; «Очистить помеченное» трогает только галочки, после подтверждения.\n• Права администратора нужны только для системных разделов; отказ от повышения прав не блокирует работу.\n• Мусорный реестр: только записи с несуществующими файлами и осиротевшие MuiCache, с резервной копией reg_backup\\part_NN.reg до удаления."},
+    {h:"Android через USB", t:"• Программа сама скачает официальные platform-tools Google (~8 МБ) при первом использовании; adb в состав не входит.\n• Очистка кэша (pm trim-caches) — личные файлы не трогаются; крупные файлы, APK и временный мусор удаляются по галочкам.\n• «Удалить рекламу» — встроенные рекламные приложения (Phone Master, GameSpace, MIUI System Ads): pm uninstall --user 0, оригиналы остаются в системе и возвращаются сбросом к заводским настройкам.\n• На телефоне нужна «Отладка по USB» и подтверждение разрешения при подключении."},
+    {h:"Оптимизация и отчёт", t:"• Автозагрузка (Run HKCU/HKLM/WOW6432Node + папки «Автозагрузка»): отключение переименованием — включение обратимо.\n• Схема электропитания; дефрагментация/TRIM встроенной командой defrag.\n• Отчёт об оборудовании: версия Windows, CPU, память, видеоадаптеры, плата и BIOS, накопители — удобно при продаже или ремонте ПК."}],
+   note:"Windows 10/11 x64; интернет нужен один раз — для platform-tools Google. Рекламы и сбора данных нет. Резервные копии реестра не удаляются при деинсталляции; журналы — в logs\\. Архив 3 082 633 байта, SHA-256 A4DFAA87B3A3E6EA64723A370DC43A447CE154FD0633349D18B4B5137ACBE9F3 — контрольные суммы в репозитории github.com/artem-12/winsweep",
+   shots:["img/winsweep-ochistka.png","img/winsweep-optimizaciya.png","img/winsweep-android.png","img/winsweep-oborudovanie.png"]}},
 ];
 
 const PLAT_RU = {windows:"Windows", android:"Android"};

@@ -179,7 +179,7 @@
       <a class="btn btn-ghost" href="#how">Как купить</a>
     </div>
     <div class="hero-stats">
-      <div><b>9</b><span>товаров в каталоге</span></div>
+      <div><b>10</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
       <div><b>офлайн</b><span>большинству не нужен интернет</span></div>
       <div><b>бесплатно</b><span>обновления для покупателей</span></div>
@@ -266,7 +266,8 @@
         {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}},
         {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}},
         {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК","description":"Стресс-тесты NVIDIA GPU и VRAM, тест ОЗУ DDR3–DDR5, проверка батареи, диска SMART (наработка, остаточный ресурс) и устройств с вердиктом ГОДЕН / ТОРГ / НЕ БРАТЬ. Windows 10/11 x64, один файл.","image":"https://artem-12.github.io/progavka/img/pccheck-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=3b7ee8daa"}}},
-        {"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Свой ИИ — приватный ИИ-ассистент на вашем ПК","description":"Чат и саммари на локальной модели Qwen2.5-7B: всё считается на вашем компьютере, без облака и аккаунтов. В версии Pro — саммари и свои GGUF-модели.","image":"https://artem-12.github.io/progavka/img/svoyai-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=97c603b89"}}}
+        {"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Свой ИИ — приватный ИИ-ассистент на вашем ПК","description":"Чат и саммари на локальной модели Qwen2.5-7B: всё считается на вашем компьютере, без облака и аккаунтов. В версии Pro — саммари и свои GGUF-модели.","image":"https://artem-12.github.io/progavka/img/svoyai-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=97c603b89"}}},
+        {"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Карманный бухгалтер WB/Ozon — учёт заказов и прибыль на Android","description":"Офлайн-бухгалтер для продавца Wildberries и Ozon: заказы, комиссия, маржа, реклама, выводы; отчёт по прибыли; фон под выбранный маркетплейс.","image":"https://artem-12.github.io/progavka/img/karman-hero.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=ebdbdb284"}}}
       ]
     }
   ]
@@ -275,7 +276,19 @@
 <script>
 const CONTACT = "spam821@bk.ru";
 const P = [
-{id:"pccheck", plat:"windows", name:"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК",
+{id:"karman", plat:"android", name:"Карманный бухгалтер WB/Ozon — учёт заказов и прибыль на Android",
+ tags:["Android 6+","офлайн","APK"],
+ cover:"img/karman-hero.png", fit:"cover",
+ desc:"Офлайн-бухгалтер для продавца Wildberries и Ozon: заказы, комиссия, маржа, реклама и выводы денег. Отчёт по прибыли за месяц, по площадкам и по месяцам. Фон приложения меняется под выбранный маркетплейс.",
+ feats:["Прибыль и маржа по каждому заказу: выручка, комиссия, логистика, себестоимость","Реклама и выводы денег — отдельные вкладки, отчёт считается автоматически","Отчёт по прибыли: период, площадка, разбивка по месяцам, печать","Фон и акценты под выбранный маркетплейс: корпоративные WB или Ozon","Данные офлайн на телефоне; экспорт CSV и резервная копия JSON"],
+ price:"150 ₽", buy:"https://dobrofile.ru/?s=ebdbdb284",
+ detail:{
+  full:"Карманный бухгалтер — Android-приложение для продавца Wildberries и Ozon. Все расчёты офлайн: вносите заказы, рекламу и выводы, а приложение само считает комиссию, логистику, себестоимость, маржу и чистую прибыль. Отчёт по прибыли за период, по площадкам и по месяцам, с печатью. Дизайн подстраивается под выбранный маркетплейс: фирменный фон и логотипы WB или Ozon.",
+  blocks:[
+   {h:"Что умеет", t:"• Заказы: дата, площадка, товар, цена, комиссия %, логистика, себестоимость — прибыль и маржа по каждому заказу.\n• Реклама и выводы денег — отдельные вкладки, в отчёт попадают автоматически.\n• Отчёт по прибыли: выручка, расходы, чистая прибыль, маржа, средний чек; разбивка по площадкам и месяцам; фильтр периода; печать.\n• Настройки комиссий по умолчанию, импорт CSV, резервная копия JSON."},
+   {h:"Установка", t:"Android 6.0+. Скачайте APK с ДоброФайл, откройте файл и разрешите установку из неизвестных источников. Интернет не нужен."}
+  ],
+  shots:["img/karman-hero.png"]}},{id:"pccheck", plat:"windows", name:"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК",
  tags:["Windows 10/11 x64","один файл","вердикт ГОДЕН/ТОРГ"],
  cover:"img/pccheck-hero.png", fit:"cover",
  desc:"Стресс-тесты видеокарт NVIDIA и видеопамяти, тест ОЗУ DDR3–DDR5 и быстрая проверка ПК перед покупкой б/у: батарея, диск SMART с наработкой и остаточным ресурсом, устройства. Итог — вердикт «ГОДЕН / ТОРГ / НЕ БРАТЬ».",

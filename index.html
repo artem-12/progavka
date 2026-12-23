@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -265,6 +265,7 @@
         {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}},
         {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}},
         {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}}}
+        {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК","description":"Стресс-тесты NVIDIA GPU и VRAM, тест ОЗУ DDR3–DDR5, проверка батареи, диска SMART (наработка, остаточный ресурс) и устройств с вердиктом ГОДЕН / ТОРГ / НЕ БРАТЬ. Windows 10/11 x64, один файл.","image":"https://artem-12.github.io/progavka/img/pccheck-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=3b7ee8daa"}}},
       ]
     }
   ]
@@ -273,6 +274,20 @@
 <script>
 const CONTACT = "spam821@bk.ru";
 const P = [
+{id:"pccheck", plat:"windows", name:"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК",
+ tags:["Windows 10/11 x64","один файл","вердикт ГОДЕН/ТОРГ"],
+ cover:"img/pccheck-hero.png", fit:"cover",
+ desc:"Стресс-тесты видеокарт NVIDIA и видеопамяти, тест ОЗУ DDR3–DDR5 и быстрая проверка ПК перед покупкой б/у: батарея, диск SMART с наработкой и остаточным ресурсом, устройства. Итог — вердикт «ГОДЕН / ТОРГ / НЕ БРАТЬ».",
+ feats:["Стресс GPU и тест VRAM: температуры, частоты, троттлинг, пропускная способность, битые банки","Тест ОЗУ DDR3–DDR5: модули, частота, ECC, стабильность по паттернам с выбором планок","Диск SMART: наработка в часах и остаточный ресурс; батарея: износ и циклы","Полная проверка одной кнопкой: итоговый вердикт ГОДЕН / ТОРГ / НЕ БРАТЬ"],
+ price:"500 ₽", buy:"https://dobrofile.ru/?s=3b7ee8daa",
+ detail:{
+  full:"PC-check — единый исполняемый файл для Windows 10/11 x64 без сторонних библиотек. Вкладки: «GPU и VRAM» — стресс-тесты и диагностика видеокарт NVIDIA Pascal–Blackwell; «ОЗУ DDR3–DDR5» — тест системной памяти; «Проверка ПК» — батарея, диск SMART, устройства: для проверки б/у компьютеров перед покупкой или продажей.",
+  blocks:[
+   {h:"Что тестирует", t:"• GPU: стресс FP+INT с мониторингом температур, частот, мощности и причин троттлинга; пропускная способность и целостность VRAM (битые банки), retired pages и ECC.\n• ОЗУ: модули, тип и частота по SMBIOS, ECC/WHEA, тест стабильности паттернами с выбором планок.\n• Проверка ПК: батарея (износ, циклы), диск SMART (модель, состояние, наработка в часах, остаточный ресурс), наличие устройств; кнопка «Полная проверка ПК» и итоговый вердикт ГОДЕН / ТОРГ / НЕ БРАТЬ."},
+   {h:"Установка", t:"Windows 10/11 x64. Архив 377 КБ: распакуйте и запустите PC-check.exe — встроенный движок распаковывается автоматически в %TEMP%, установка не нужна."}
+  ],
+  note:"Вердикт — справочная оценка по счётчикам Windows и результатам тестов; окончательное решение о покупке б/у ПК остаётся за вами.",
+  shots:["img/pccheck-hero.png"]},
 {id:"svoyai", plat:"windows", name:"Свой ИИ — приватный ИИ-ассистент на вашем ПК",
  tags:["Windows 10/11 x64","локальный ИИ","без облака"],
  cover:"img/svoyai-hero.png", fit:"cover",

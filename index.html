@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -264,8 +264,7 @@
         {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"Русификатор интерфейса LM Studio 1.2 — 3454 фразы","description":"Полный русский интерфейс LM Studio 0.3–0.4: окна, системное меню, трей, подсказки. Пакет 1.2.","image":"https://artem-12.github.io/progavka/img/lmstudio-after.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=aed9d3eab"}}},
         {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"Умный дом Алисы с ПК — панель и консоль","description":"Управление устройствами Яндекс Алисы с компьютера: карточки устройств, переключатели, сценарии, фильтр по комнатам.","image":"https://artem-12.github.io/progavka/img/smarthome.ico"}},
         {"@type":"ListItem","position":6,"item":{"@type":"Product","name":"rx4diag — диагностика Renault Scenic II через адаптер J2534","description":"CAN и K-линия, автоподбор протокола и адреса блока, разделы SRS и BSM, журнал операций. Адаптер Tactrix Openport 2.0.","image":"https://artem-12.github.io/progavka/img/rx4diag-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=188d042cd"}}},
-        {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}},
-        {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"GPUTest PRO — диагностика GPU, VRAM и RAM","description":"Диагностика состояния видеокарт и памяти: износ, сбойные банки VRAM, троттлинг, ECC, ресурс в процентах. Один .exe, без рантайма. PRO: HTML-отчёт с графиками и режим /monitor.","image":"https://artem-12.github.io/progavka/img/gputest-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=7147148b8"}}}
+        {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}}}
       ]
     }
   ]
@@ -397,20 +396,6 @@ const P = [
     {h:"Оптимизация и отчёт", t:"• Автозагрузка (Run HKCU/HKLM/WOW6432Node + папки «Автозагрузка»): отключение переименованием — включение обратимо.\n• Схема электропитания; дефрагментация/TRIM встроенной командой defrag.\n• Отчёт об оборудовании: версия Windows, CPU, память, видеоадаптеры, плата и BIOS, накопители — удобно при продаже или ремонте ПК."}],
    note:"Windows 10/11 x64; интернет нужен один раз — для platform-tools Google. Рекламы и сбора данных нет. Резервные копии реестра не удаляются при деинсталляции; журналы — в logs\\. Архив 3 082 633 байта, SHA-256 A4DFAA87B3A3E6EA64723A370DC43A447CE154FD0633349D18B4B5137ACBE9F3 — контрольные суммы в репозитории github.com/artem-12/cleanerALL",
    shots:["img/winsweep-ochistka.png","img/winsweep-optimizaciya.png","img/winsweep-android.png","img/winsweep-oborudovanie.png"]}},
-  {id:"gputest", plat:"windows", name:"GPUTest PRO — диагностика GPU, VRAM и RAM",
-   tags:["Windows 10/11 x64","GPU","VRAM","RAM","NVIDIA"],
-   cover:"img/gputest-hero.png", fit:"cover",
-   desc:"Диагностика состояния видеокарт и памяти: износ, сбойные банки VRAM, троттлинг, ECC, ресурс в процентах. Один .exe, без рантайма.",
-   feats:["GPU-стресс с живой телеметрией: температура, частоты, мощность, троттлинг","VRAM: пропускная способность, целостность по паттернам, «сбойные банки», retired pages, ECC","Износ/оставшийся ресурс 0–100 со сравнением с заводским эталоном","RAM DDR3→DDR5: модули, слоты, тип, ECC/WHEA, тесты стабильности","PRO: HTML-отчёт с графиками и режим мониторинга /monitor (работает на майнинг-ригах)"],
-   price:"500 ₽", buy:"https://dobrofile.ru/?s=7147148b8",
-   detail:{
-    full:"GPUTest PRO — полный комплект: движок gputest.exe и GUI gputest-gui.exe, пример HTML-отчёта, руководство RU/EN. Без зависимостей, Windows 10/11 x64.",
-    blocks:[
-     {h:"Что проверяет", t:"• GPU-стресс-тест с телеметрией NVML: температура, частоты SM/MEM, мощность, загрузка, причины троттлинга.\n• VRAM: пропускная способность (GB/s), целостность по паттернам, сбойные области, retired pages и ECC.\n• Износ/оставшийся ресурс (0–100) со сравнением с заводским эталоном ~48 моделей.\n• RAM: модули, слоты, тип, частота, ECC/WHEA, тесты стабильности."},
-     {h:"PRO-возможности", t:"• HTML-отчёт с графиками температуры/мощности/загрузки — один файл для браузера.\n• Режим мониторинга /monitor — телеметрия работает даже на майнинг-картах без видеовыходов (NVML-only).\n• Подробный лог с причинами каждого сбоя."},
-     {h:"Для майнинг-ригов", t:"Знает об ограничении DXGI-мининг-драйверов и переходит в NVML-only режим, чтобы ECC/retired pages/троттлинг были видны. Это честно и документировано."}],
-    note:"Windows 10/11 x64; один .exe, без .NET/VC++. Продажа через Gumroad и Payhip (500 ₽).",
-    shots:["img/gputest-hero.png"]}},
 ];
 
 const PLAT_RU = {windows:"Windows", android:"Android"};

@@ -179,7 +179,7 @@
       <a class="btn btn-ghost" href="#how">Как купить</a>
     </div>
     <div class="hero-stats">
-      <div><b>10</b><span>товаров в каталоге</span></div>
+      <div><b>11</b><span>товаров в каталоге</span></div>
       <div><b>2</b><span>платформы: Windows и Android</span></div>
       <div><b>офлайн</b><span>большинству не нужен интернет</span></div>
       <div><b>бесплатно</b><span>обновления для покупателей</span></div>
@@ -267,7 +267,8 @@
         {"@type":"ListItem","position":7,"item":{"@type":"Product","name":"WinSweep 3.6 — очистка и оптимизация компьютера и Android-телефона","description":"Временные файлы с размерами, обратимая автозагрузка, чистка реестра с резервной копией, кэш Android и удаление встроенной рекламы. Windows 10/11 x64.","image":"https://artem-12.github.io/progavka/img/winsweep-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=a9f8bcf27"}},
         {"@type":"ListItem","position":8,"item":{"@type":"Product","name":"PC-check 1.6 — диагностика GPU, VRAM и ОЗУ, проверка б/у ПК","description":"Стресс-тесты NVIDIA GPU и VRAM, тест ОЗУ DDR3–DDR5, проверка батареи, диска SMART (наработка, остаточный ресурс) и устройств с вердиктом ГОДЕН / ТОРГ / НЕ БРАТЬ. Windows 10/11 x64, один файл.","image":"https://artem-12.github.io/progavka/img/pccheck-hero.png","offers":{"@type":"Offer","price":500,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=3b7ee8daa"}}},
         {"@type":"ListItem","position":9,"item":{"@type":"Product","name":"Свой ИИ — приватный ИИ-ассистент на вашем ПК","description":"Чат и саммари на локальной модели Qwen2.5-7B: всё считается на вашем компьютере, без облака и аккаунтов. В версии Pro — саммари и свои GGUF-модели.","image":"https://artem-12.github.io/progavka/img/svoyai-hero.png","offers":{"@type":"Offer","price":400,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=97c603b89"}}},
-        {"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Карманный бухгалтер WB/Ozon — учёт заказов и прибыль на Android","description":"Офлайн-бухгалтер для продавца Wildberries и Ozon: заказы, комиссия, маржа, реклама, выводы; отчёт по прибыли; фон под выбранный маркетплейс.","image":"https://artem-12.github.io/progavka/img/karman-hero.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=ebdbdb284"}}}
+        {"@type":"ListItem","position":10,"item":{"@type":"Product","name":"Карманный бухгалтер WB/Ozon — учёт заказов и прибыль на Android","description":"Офлайн-бухгалтер для продавца Wildberries и Ozon: заказы, комиссия, маржа, реклама, выводы; отчёт по прибыли; фон под выбранный маркетплейс.","image":"https://artem-12.github.io/progavka/img/karman-hero.png","offers":{"@type":"Offer","price":150,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=ebdbdb284"}},
+        {"@type":"ListItem","position":11,"item":{"@type":"Product","name":"Русификатор Figma 2.0.0 — весь интерфейс на русском","description":"Русский язык во всю Figma Desktop: меню, диалоги, панели, домашний экран, нативные меню Windows. Установка в один клик, откат одной командой.","image":"https://artem-12.github.io/progavka/img/figma-hero.png","offers":{"@type":"Offer","price":300,"priceCurrency":"RUB","availability":"https://schema.org/InStock","url":"https://dobrofile.ru/?s=b0d9a75be"}}}
       ]
     }
   ]
@@ -425,6 +426,19 @@ const P = [
     {h:"Оптимизация и отчёт", t:"• Автозагрузка (Run HKCU/HKLM/WOW6432Node + папки «Автозагрузка»): отключение переименованием — включение обратимо.\n• Схема электропитания; дефрагментация/TRIM встроенной командой defrag.\n• Отчёт об оборудовании: версия Windows, CPU, память, видеоадаптеры, плата и BIOS, накопители — удобно при продаже или ремонте ПК."}],
    note:"Windows 10/11 x64; интернет нужен один раз — для platform-tools Google. Рекламы и сбора данных нет. Резервные копии реестра не удаляются при деинсталляции; журналы — в logs\\. Архив 3 082 633 байта, SHA-256 A4DFAA87B3A3E6EA64723A370DC43A447CE154FD0633349D18B4B5137ACBE9F3 — контрольные суммы в репозитории github.com/artem-12/cleanerALL",
    shots:["img/winsweep-ochistka.png","img/winsweep-optimizaciya.png","img/winsweep-android.png","img/winsweep-oborudovanie.png"]}},
+ {id:"figma", plat:"windows", name:"Русификатор Figma 2.0.0 — весь интерфейс на русском",
+  tags:["Windows 10/11 x64","Figma Desktop","установка в один клик"],
+  cover:"img/figma-hero.png", fit:"cover",
+  desc:"Русский язык во всю Figma Desktop: меню и подменю, контекстные меню, подсказки, тосты, диалоги, панели, домашний экран, корзина, Slides и Specs, нативные меню Windows. Установка в один клик, откат одной командой.",
+  feats:["Меню, подменю, контекстные меню, подсказки, тосты и диалоги — официальный механизм локализации Figma","Панели: страницы, слои, стили, экспорт, переменные, агенты; домашний экран, фильтры, корзина, папки","Нативные меню окна и системные диалоги — локаль фиксируется на русский","Установка в один клик (EXE, без Node.js); после обновления Figma — повторный запуск установщика"],
+  price:"300 ₽", buy:"https://dobrofile.ru/?s=b0d9a75be",
+  detail:{
+   full:"Русификатор правит установленную копию Figma Desktop: патчит main.js внутри app.asar без переупаковки (Electron сверяет integrity-хеш), словари хранятся в %APPDATA%\\figma-ru. Работает с текущей версией Figma Desktop; после обновления приложения установщик можно запустить повторно.",
+   blocks:[
+    {h:"Что переведено", t:"• Меню и подменю: Файл, Правка, Вид, Объект, Текст, Вектор, Плагины, Виджеты, Окно, Справка, Настройки; Отменить/Повторить, Копировать/Вырезать/Вставить и т.д. (340 строк).\n• Контекстные меню, подсказки, тосты, диалоги: обновления, несохранённые изменения, ошибки, доверие Make Local.\n• Панели: Страницы, Слои, Стили, Экспорт, Переменные, Агенты; пустые состояния тоже на русском.\n• Домашний экран: карточки «Сайт/Мобильное приложение/Настольное приложение», фильтры, сортировки, корзина, папки, Slides, Specs.\n• Нативные меню Windows и диалоги: локаль приложения жёстко фиксируется на русский."},
+    {h:"Установка и откат", t:"Windows 10/11 x64, установленная Figma Desktop. Запустите FigmaRusifier-2.0.0.exe двойным щелчком (SmartScreen: «Все равно запустить»), дождитесь «Готово», полностью закройте Figma и запустите заново. Node.js не нужен. После обновления Figma повторите запуск установщика. Удаление: uninstall.bat — оригинальный интерфейс восстанавливается из бэкапа."}],
+   note:"Не переводятся намеренно: имена файлов и страниц, коды, URL, термины GPU/CPU/API/JSON, горячие клавиши, имена авторов и ваше содержимое на холсте. Перевод веб-интерфейса — по точным совпадениям строк: редкие новые надписи могут оставаться на английском. Figma — товарный знак Figma, Inc.",
+   shots:["img/figma-home.png","img/figma-editor.png","img/figma-nativemenu.png"]}},
 ];
 
 const PLAT_RU = {windows:"Windows", android:"Android"};
